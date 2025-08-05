@@ -1,27 +1,35 @@
 import { API_URL } from '../utils/config';
 
 export async function login({ email, password }) {
-  const response = await fetch(`${API_URL}/api/auth/login/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
+  // Simulación de login exitoso para desarrollo
+  // TODO: Reemplazar con llamada real al backend cuando esté disponible
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({
+        token: 'fake-jwt-token-for-development',
+        user: {
+          id: 1,
+          email: email,
+          name: email.split('@')[0] // Usar la parte antes del @ como nombre
+        }
+      });
+    }, 500); // Simular delay de red
   });
-  if (!response.ok) {
-    const message = await response.text();
-    throw new Error(message || 'Credenciales inválidas');
-  }
-  return response.json();
 }
 
 export async function register({ email, password }) {
-  const response = await fetch(`${API_URL}/api/auth/register/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
+  // Simulación de registro exitoso para desarrollo
+  // TODO: Reemplazar con llamada real al backend cuando esté disponible
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({
+        token: 'fake-jwt-token-for-development',
+        user: {
+          id: 1,
+          email: email,
+          name: email.split('@')[0] // Usar la parte antes del @ como nombre
+        }
+      });
+    }, 500); // Simular delay de red
   });
-  if (!response.ok) {
-    const message = await response.text();
-    throw new Error(message || 'Error al crear la cuenta');
-  }
-  return response.json();
 }
